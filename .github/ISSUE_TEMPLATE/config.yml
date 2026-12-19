@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup help
+    url: https://github.com/bisak/fine-volume#troubleshooting
+    about: Read this first if the setup script fails or the buttons still use the big step.

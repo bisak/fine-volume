@@ -1,0 +1,56 @@
+name: Device report
+description: Tell us how Fine Volume behaves on your phone.
+title: "Device report: "
+labels: [device report]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Phone
+      description: Maker and model.
+      placeholder: OnePlus 13
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Android version and the maker's system version.
+      placeholder: Android 17, OxygenOS 17
+    validations:
+      required: true
+  - type: input
+    id: range
+    attributes:
+      label: Volume range
+      description: Output of `adb shell cmd media_session volume --stream 3 --get`, and how far one press of a button moves the level without Fine Volume.
+      placeholder: volume is 30 in range [0..160], one press moves 10
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - It works
+        - The app says the phone already has small steps
+        - The setup script fails
+        - The buttons still use the big step with the screen on
+        - The buttons still use the big step with the screen off
+        - The small step stops after some time or after I close all apps
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Fine Volume version
+      description: Shown at the bottom of the app.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you did and what you saw. Say which of these you tried - speaker, wired headset, Bluetooth, a phone call, casting.

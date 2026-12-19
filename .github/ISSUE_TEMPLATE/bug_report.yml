@@ -1,0 +1,37 @@
+name: Bug report
+description: Something works wrong on a phone where Fine Volume is set up.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and system
+      placeholder: OnePlus 13, OxygenOS 17 (Android 17)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Fine Volume version
+      description: Shown at the bottom of the app.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: state
+    attributes:
+      label: State
+      description: Output of `adb shell am broadcast -n io.github.bisak.finevolume/.ConfigReceiver`.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Optional. Run `adb shell setprop log.tag.FineVolume DEBUG`, repeat the problem, then paste the output of `adb logcat -d -s FineVolume AndroidRuntime`.
+      render: text
