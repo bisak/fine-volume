@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/Text.Headline"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:accessibilityHeading="true"
+            android:text="@string/app_name" />
+
+        <LinearLayout
+            android:id="@+id/state_unsupported"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:text="@string/unsupported_title" />
+
+            <TextView
+                android:id="@+id/unsupported_body"
+                style="@style/Text.Body"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/state_setup"
+            style="@style/Card"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:text="@string/setup_title" />
+
+            <TextView
+                android:id="@+id/setup_body"
+                style="@style/Text.Body"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/setup_open"
+                style="@style/Button"
+                android:layout_marginTop="20dp"
+                android:text="@string/setup_open" />
+
+            <TextView
+                android:id="@+id/setup_restricted"
+                style="@style/Text.Support"
+                android:layout_marginTop="16dp"
+                android:text="@string/setup_restricted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ready"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/hero"
+                style="@style/Card"
+                android:background="@drawable/bg_hero"
+                android:paddingTop="8dp"
+                android:paddingBottom="20dp">
+
+                <Switch
+                    android:id="@+id/enabled"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:text="@string/enabled_title"
+                    android:textColor="@color/hero_text"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/status"
+                    style="@style/Text.Body"
+                    android:textColor="@color/hero_text" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/notice_battery"
+                style="@style/Card.Notice"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Text.OnNotice.Title"
+                    android:text="@string/battery_title" />
+
+                <TextView
+                    style="@style/Text.OnNotice"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/battery_body" />
+
+                <Button
+                    android:id="@+id/battery_allow"
+                    style="@style/Button"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/battery_allow" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:text="@string/level_title" />
+
+                <TextView
+                    android:id="@+id/level"
+                    style="@style/Text.Headline"
+                    android:layout_marginTop="4dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFeatureSettings="tnum" />
+
+                <TextView
+                    style="@style/Text.Support"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/level_hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text.Label"
+                        android:text="@string/step_title" />
+
+                    <TextView
+                        android:id="@+id/step"
+                        style="@style/Text.Title"
+                        android:layout_marginTop="4dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:fontFeatureSettings="tnum" />
+
+                    <TextView
+                        android:id="@+id/step_presses"
+                        style="@style/Text.Support"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/step_smaller"
+                    style="@style/Button.Icon"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/step_smaller"
+                    android:src="@drawable/ic_minus" />
+
+                <ImageButton
+                    android:id="@+id/step_larger"
+                    style="@style/Button.Icon"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/step_larger"
+                    android:src="@drawable/ic_plus" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingTop="8dp">
+
+                <Switch
+                    android:id="@+id/screen_off"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:text="@string/screen_off_title"
+                    android:textColor="@color/on_surface"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/Text.Support"
+                    android:text="@string/screen_off_body" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/notice_background"
+                style="@style/Card.Notice"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Text.OnNotice.Title"
+                    android:text="@string/background_title" />
+
+                <TextView
+                    style="@style/Text.OnNotice"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/background_body" />
+
+                <TextView
+                    style="@style/Text"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_code"
+                    android:breakStrategy="simple"
+                    android:fontFamily="monospace"
+                    android:hyphenationFrequency="none"
+                    android:lineSpacingExtra="4sp"
+                    android:padding="12dp"
+                    android:text="@string/background_command"
+                    android:textIsSelectable="true"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/background_copy"
+                    style="@style/Button"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/copy" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Card"
+                android:paddingTop="8dp">
+
+                <Switch
+                    android:id="@+id/skip_defaults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:text="@string/skip_defaults_title"
+                    android:textColor="@color/on_surface"
+                    android:textSize="16sp" />
+
+                <TextView
+                    style="@style/Text.Support"
+                    android:text="@string/skip_defaults_body" />
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/skip_title" />
+
+                <TextView
+                    android:id="@+id/skip_summary"
+                    style="@style/Text.Support"
+                    android:layout_marginTop="2dp" />
+
+                <Button
+                    android:id="@+id/skip_choose"
+                    style="@style/Button.Tonal"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/skip_choose" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Card">
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:text="@string/cast_title" />
+
+                <TextView
+                    android:id="@+id/cast_body"
+                    style="@style/Text.Support"
+                    android:layout_marginTop="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/cast_setup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Text"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_code"
+                        android:breakStrategy="simple"
+                        android:fontFamily="monospace"
+                        android:hyphenationFrequency="none"
+                        android:lineSpacingExtra="4sp"
+                        android:padding="12dp"
+                        android:text="@string/cast_command"
+                        android:textIsSelectable="true"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/cast_copy"
+                        style="@style/Button.Tonal"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/copy" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.Support"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="4dp"
+                android:text="@string/about" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/version"
+            style="@style/Text.Support"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="4dp" />
+    </LinearLayout>
+</ScrollView>
